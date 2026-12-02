@@ -1,0 +1,58 @@
+/* ============================================================
+   FILE: src/index.css
+   Global styles: reset, body, card, button, input
+   ============================================================ */
+@import "./styles/theme.css";
+
+/* ===== SECTION: Reset ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== SECTION: Body ===== */
+body {
+  font-family: var(--font-main);
+  background: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+a { color: var(--accent-cyan); text-decoration: none; }
+
+/* ===== SECTION: Card ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+/* ===== SECTION: Buttons ===== */
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+/* ===== SECTION: Inputs ===== */
+.input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text-main);
+  font-size: 15px;
+  outline: none;
+}
+.input:focus { border-color: var(--accent-cyan); }

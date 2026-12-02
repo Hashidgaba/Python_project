@@ -1,0 +1,75 @@
+/* ============================================================
+   FILE: src/styles/auth.css
+   Login / Signup styling
+   ============================================================ */
+
+/* ===== SECTION: Page layout ===== */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+/* ===== SECTION: Left brand panel ===== */
+.auth-brand {
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.28), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.22), transparent 55%),
+    var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+}
+.brand-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 26px; font-weight: 700; color: var(--accent-cyan);
+}
+.brand-logo b { color: var(--accent-purple); }
+.auth-brand h1 { font-size: 34px; line-height: 1.25; max-width: 460px; }
+.brand-points { list-style: none; display: grid; gap: 14px; color: var(--text-muted); }
+.brand-points li { display: flex; align-items: center; gap: 10px; }
+.brand-points svg { color: var(--accent-green); }
+
+/* ===== SECTION: Right form area ===== */
+.auth-form-wrap {
+  display: flex; align-items: center; justify-content: center; padding: 32px;
+}
+.auth-card { width: 100%; max-width: 420px; }
+.auth-card h2 { font-size: 26px; margin-bottom: 6px; }
+.auth-sub { color: var(--text-muted); margin-bottom: 24px; }
+
+/* ===== SECTION: Fields ===== */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 14px; margin-bottom: 6px; color: var(--text-muted); }
+.input-wrap { position: relative; }
+.input-wrap .input { padding-right: 44px; }
+.eye-btn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 6px;
+}
+.input-error { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: 13px; margin-top: 6px; }
+
+/* ===== SECTION: Banners (error / success) ===== */
+.banner { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 16px; }
+.banner-error { background: rgba(255, 77, 109, 0.12); border: 1px solid var(--danger); color: var(--danger); }
+.banner-success { background: rgba(34, 229, 138, 0.12); border: 1px solid var(--success); color: var(--success); }
+
+/* ===== SECTION: Bottom links ===== */
+.btn-full { width: 100%; margin-top: 4px; }
+.auth-switch { margin-top: 18px; text-align: center; color: var(--text-muted); font-size: 14px; }
+.auth-note { margin-top: 12px; text-align: center; color: var(--text-muted); font-size: 12px; }
+
+/* ===== SECTION: Mobile ===== */
+@media (max-width: 860px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-brand { display: none; }
+}
+
+/* ===== SECTION: Live validation (CNIC) ===== */
+.input-ok { border-color: var(--success); }
+.field-ok { color: var(--success); font-size: 13px; margin-top: 6px; }
+.field-hint { color: var(--text-muted); font-size: 13px; margin-top: 6px; }

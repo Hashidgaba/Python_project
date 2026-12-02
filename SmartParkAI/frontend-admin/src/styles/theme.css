@@ -1,0 +1,41 @@
+/* ============================================================
+   FILE: src/styles/theme.css
+   Driver app ke exact matching color tokens aur design variables
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --bg-main: #0a0e27;
+  --bg-sidebar: #0f1535;
+  --bg-card: #141a3d;
+  --bg-card-hover: #1a2150;
+  --bg-input: #0d1230;
+
+  /* Text */
+  --text-main: #eef1ff;
+  --text-muted: #9aa3c7;
+
+  /* Accents */
+  --accent-cyan: #22d3ee;
+  --accent-green: #22e58a;
+  --accent-purple: #7c5cff;
+
+  /* Slot & System Status */
+  --status-free: #22e58a;
+  --status-reserved: #ff8a1f;
+  --status-occupied: #e5284b;
+  --status-mine: #ffb020;
+
+  /* Feedback */
+  --danger: #ff4d6d;
+  --success: #22e58a;
+
+  /* Borders, Radius, Shadows */
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-glow: 0 0 24px rgba(34, 211, 238, 0.18);
+
+  /* Font */
+  --font-main: "Inter", "Segoe UI", system-ui, sans-serif;
+}

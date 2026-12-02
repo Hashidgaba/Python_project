@@ -1,0 +1,43 @@
+/* ============================================================
+   FILE: src/styles/booking.css
+   Reserve popup, toast, countdown, ghost button
+   ============================================================ */
+
+/* ===== SECTION: Ghost button (Cancel wale) ===== */
+.btn-ghost {
+  background: transparent; color: var(--text-main);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ===== SECTION: Countdown ===== */
+.countdown { color: var(--status-reserved); font-variant-numeric: tabular-nums; }
+.countdown.low { color: var(--danger); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.4; } }
+
+/* ===== SECTION: Popup (modal) ===== */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; padding: 16px;
+  display: grid; place-items: center;
+  background: rgba(4, 6, 20, 0.72); backdrop-filter: blur(4px);
+}
+.modal {
+  width: 100%; max-width: 430px; padding: 24px;
+  background: var(--bg-card); border: 1px solid var(--accent-cyan);
+  border-radius: var(--radius); box-shadow: var(--shadow-glow);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; }
+.modal-head h2 { font-size: 22px; }
+.modal-sub { color: var(--text-muted); font-size: 14px; margin: 6px 0 18px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+.modal .seg { flex-wrap: wrap; }
+
+/* ===== SECTION: Toast (neeche-right) ===== */
+.toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 120; max-width: 340px;
+  padding: 14px 18px; border-radius: var(--radius-sm); cursor: pointer;
+  font-size: 14px; font-weight: 600; background: var(--bg-card);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+.toast-success { border: 1px solid var(--success); color: var(--success); }
+.toast-error { border: 1px solid var(--danger); color: var(--danger); }

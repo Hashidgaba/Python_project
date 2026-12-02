@@ -1,0 +1,128 @@
+/* ============================================================
+   FILE: src/styles/parking.css
+   3D Parking page: grid, legend, AI box, slot card, flow bar
+   ============================================================ */
+
+/* ===== SECTION: 3D grid container ===== */
+.grid3d {
+  position: relative;
+  height: 66vh;
+  min-height: 520px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(124, 92, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(34, 211, 238, 0.14), transparent 55%),
+    #070a20;
+}
+.grid3d-canvas { position: absolute; inset: 0; }
+
+/* ===== SECTION: Legend + hint ===== */
+.legend {
+  position: absolute; top: 14px; left: 14px; z-index: 20;
+  display: flex; gap: 14px; flex-wrap: wrap;
+  padding: 8px 14px; border-radius: 999px; font-size: 13px;
+  background: rgba(15, 21, 53, 0.85); border: 1px solid var(--border);
+}
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.hint3d {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+  font-size: 12px; color: var(--text-muted); pointer-events: none; white-space: nowrap;
+}
+
+/* ===== SECTION: Slot label (3D ke upar floating tag) ===== */
+.slot-tag {
+  background: rgba(10, 14, 39, 0.92); border: 1px solid var(--accent-cyan);
+  color: var(--text-main); padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.slot-tag span { color: var(--accent-purple); margin-left: 4px; }
+.slot-tag-ai { background: var(--accent-cyan); color: #04122a; }
+
+/* ===== SECTION: AI Assistant box (bottom-left) ===== */
+.ai-box {
+  position: absolute; left: 14px; bottom: 14px; z-index: 20; width: 300px;
+  padding: 16px; border-radius: var(--radius);
+  background: rgba(15, 21, 53, 0.92); border: 1px solid var(--border);
+  backdrop-filter: blur(8px); display: grid; gap: 10px; font-size: 13px;
+}
+.ai-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--accent-cyan); }
+.ai-row { display: flex; justify-content: space-between; color: var(--text-muted); }
+.ai-green { color: var(--accent-green); }
+.ai-progress { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.ai-progress div { height: 100%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green)); }
+.ai-label { color: var(--text-muted); margin-top: 4px; }
+.ai-peaks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ai-peak { background: var(--bg-card); border-radius: 10px; padding: 8px 10px; display: grid; gap: 2px; }
+.ai-peak small { color: var(--text-muted); }
+.ai-peak.high b { color: var(--status-occupied); }
+.ai-suggest {
+  background: rgba(34, 229, 138, 0.1); border: 1px solid rgba(34, 229, 138, 0.45);
+  border-radius: 10px; padding: 10px; display: grid; gap: 8px;
+}
+.ai-suggest-main { display: flex; gap: 10px; align-items: flex-start; color: var(--accent-green); }
+.ai-suggest-main > div { color: var(--text-main); font-weight: 600; }
+.ai-suggest-main small { display: block; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+.ai-note { color: var(--status-reserved); font-size: 12px; }
+.ai-none { display: flex; align-items: center; gap: 8px; color: var(--status-reserved); border-color: var(--status-reserved); background: rgba(255, 138, 31, 0.08); }
+.ai-actions { display: flex; gap: 8px; }
+.ai-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600;
+  background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+}
+.ai-btn:hover { border-color: var(--accent-cyan); }
+.ai-btn-main { background: var(--accent-cyan); color: #04122a; border-color: var(--accent-cyan); }
+
+/* ===== SECTION: Slot details card (top-right) ===== */
+.info-card {
+  position: absolute; top: 14px; right: 14px; z-index: 20; width: 240px;
+  padding: 16px; border-radius: var(--radius);
+  background: rgba(15, 21, 53, 0.92); border: 1px solid var(--accent-cyan);
+  backdrop-filter: blur(8px); display: grid; gap: 10px; font-size: 14px;
+}
+.info-head { display: flex; justify-content: space-between; align-items: center; }
+.info-head h3 { font-size: 18px; }
+.info-row { display: flex; justify-content: space-between; color: var(--text-muted); }
+.info-row b { color: var(--text-main); }
+.icon-btn-sm { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; }
+
+/* ===== SECTION: Flow bar (vehicle type + 3 steps) ===== */
+.flow-bar {
+  margin-top: 16px; padding: 14px; border-radius: var(--radius);
+  background: var(--bg-card); border: 1px solid var(--border);
+  display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+}
+.flow-vehicle { display: grid; gap: 6px; }
+.flow-vehicle small { color: var(--text-muted); }
+.seg { display: flex; background: var(--bg-input); border-radius: 10px; padding: 3px; }
+.seg button {
+  background: none; border: none; color: var(--text-muted); cursor: pointer;
+  padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13px;
+}
+.seg button.on { background: var(--accent-cyan); color: #04122a; }
+.flow-steps { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-width: 300px; }
+.flow-step {
+  display: grid; gap: 3px; padding: 10px 14px; border-radius: 10px;
+  background: var(--bg-input); border: 1px solid var(--border); opacity: 0.6;
+}
+.flow-step.active { opacity: 1; }
+.flow-step small { color: var(--text-muted); }
+.flow-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; justify-self: start; }
+.step-1 .flow-badge { background: rgba(34, 211, 238, 0.2); color: var(--accent-cyan); }
+.step-2 .flow-badge { background: rgba(34, 229, 138, 0.2); color: var(--accent-green); }
+.step-3 .flow-badge { background: rgba(255, 138, 31, 0.2); color: var(--status-reserved); }
+.step-1.active { border-color: var(--accent-cyan); }
+.step-2.active { border-color: var(--accent-green); }
+.step-3.active { border-color: var(--status-reserved); }
+
+/* ===== SECTION: Mobile (overlays grid ke neeche stack ho jate hain) ===== */
+@media (max-width: 900px) {
+  .grid3d { height: auto; min-height: 0; overflow: visible; background: none; border: none; display: grid; gap: 12px; }
+  .grid3d-canvas { position: relative; height: 420px; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); background: #070a20; }
+  .legend, .hint3d, .ai-box, .info-card { position: static; transform: none; width: auto; }
+  .hint3d { text-align: center; }
+  .flow-steps { grid-template-columns: 1fr; }
+}
